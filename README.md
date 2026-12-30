@@ -103,10 +103,24 @@ export GZ_CONFIG_PATH=/user/local/share/gz/:/path/to/some/other/location
 
 * `doc`: Files used by Doxygen when generating documentation.
 
+* `tools`: Configuration for the spell checker run by `pre-commit`.
+
 # Contributing
 
 Please see
 [the contribution guide](https://gazebosim.org/docs/all/contributing).
+
+This repository uses [pre-commit](https://pre-commit.com) to check whitespace,
+line endings, XML and YAML files and spelling. CI runs the same checks on every
+pull request. To run them on each commit, install the hooks once:
+
+```
+pip install pre-commit
+pre-commit install
+```
+
+To check all files at any time, run `pre-commit run --all-files`. Words that
+the spell checker should accept go in `tools/.codespell_ignore_words`.
 
 # Code of Conduct
 
