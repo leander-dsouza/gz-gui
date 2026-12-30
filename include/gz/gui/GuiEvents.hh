@@ -18,10 +18,7 @@
 #define GZ_GUI_GUIEVENTS_HH_
 
 #include <QEvent>
-#include <memory>
 #include <string>
-#include <utility>
-#include <vector>
 
 #include <gz/common/KeyEvent.hh>
 #include <gz/common/MouseEvent.hh>
@@ -476,6 +473,29 @@ namespace gz::gui::events
 
         /// \brief Unique type for this event.
         static const QEvent::Type kType = QEvent::Type(QEvent::MaxUser - 20);
+
+        /// \internal
+        /// \brief Private data pointer
+        GZ_UTILS_IMPL_PTR(dataPtr)
+      };
+
+      /// \brief Event sent when the 3D scene stops receiving the mouse
+      /// pointer, e.g. the cursor moves onto another GUI panel or out of the
+      /// window, or an item such as a popup or context menu opens over the
+      /// viewport.
+      ///
+      /// After this event, no HoverOnScene / HoverToScene events are sent
+      /// until the pointer is over the scene again. A hover that was pending
+      /// when the pointer left is broadcast before this event, unless
+      /// superseded by a later hover in the same frame. Like hover events,
+      /// it is coalesced to at most one per render frame.
+      class GZ_GUI_VISIBLE MouseLeaveScene : public QEvent
+      {
+        /// \brief Constructor
+        public: MouseLeaveScene();
+
+        /// \brief Unique type for this event.
+        static const QEvent::Type kType = QEvent::Type(QEvent::MaxUser - 21);
 
         /// \internal
         /// \brief Private data pointer

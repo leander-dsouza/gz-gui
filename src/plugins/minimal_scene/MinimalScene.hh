@@ -18,18 +18,37 @@
 #ifndef GZ_GUI_PLUGINS_MINIMALSCENE_HH_
 #define GZ_GUI_PLUGINS_MINIMALSCENE_HH_
 
-#include <string>
+#include <cmath>
+#include <functional>
 #include <memory>
 #include <optional>
+#include <string>
+
+#include <QKeyEvent>
+#include <QMouseEvent>
+#include <QMutex>
+#include <QObject>
+#include <QOffscreenSurface>
+#include <QOpenGLContext>
+#include <QQuickItem>
+#include <QQuickWindow>
+#include <QSGNode>
+#include <QSGSimpleTextureNode>
+#include <QSize>
+#include <QString>
+#include <QThread>
+#include <QWheelEvent>
 
 #include <gz/common/KeyEvent.hh>
 #include <gz/common/MouseEvent.hh>
+#include <gz/math/Angle.hh>
 #include <gz/math/Color.hh>
 #include <gz/math/Pose3.hh>
 #include <gz/math/Vector2.hh>
 #include <gz/utils/ImplPtr.hh>
 #include <gz/rendering/GraphicsAPI.hh>
 #include <gz/rendering/Light.hh>
+#include <gz/rendering/RenderTypes.hh>
 
 #include "gz/gui/Plugin.hh"
 
@@ -88,6 +107,9 @@ namespace gz::gui::plugins
     /// \param[in] _mouseX x coordinate of the hovered mouse position.
     /// \param[in] _mouseY y coordinate of the hovered mouse position.
     public slots: void OnHovered(int _mouseX, int _mouseY);
+
+    /// \brief Callback when the mouse leaves the 3D scene viewport.
+    public slots: void OnMouseExited();
 
     /// \brief Callback when the mouse enters the render window to
     /// focus the window for mouse/key events
@@ -164,6 +186,9 @@ namespace gz::gui::plugins
     /// \param[in] _hoverPos Mouse hover screen position
     public: void NewHoverEvent(const math::Vector2i &_hoverPos);
 
+    /// \brief Mouse leave event triggered when the mouse leaves the 3D scene.
+    public: void NewMouseLeaveEvent();
+
     /// \brief New hover event triggered.
     /// \param[in] _dropText Text dropped on the scene
     /// \param[in] _dropPos Mouse drop screen position
@@ -204,6 +229,9 @@ namespace gz::gui::plugins
 
     /// \brief Broadcasts a drop event within the scene
     private: void BroadcastDrop();
+
+    /// \brief Broadcasts a mouse leave event when the cursor exits the scene.
+    private: void BroadcastMouseLeave();
 
     /// \brief Broadcasts a key press event within the scene
     private: void BroadcastKeyPress();
@@ -373,6 +401,9 @@ namespace gz::gui::plugins
     /// \param[in] _hoverPos 2D coordinates of the hovered mouse position on
     /// the render window.
     public: void OnHovered(const gz::math::Vector2i &_hoverPos);
+
+    /// \brief Called when the mouse leaves the render window area.
+    public: void OnMouseExited();
 
     /// \brief Callback when receives a drop event.
     /// \param[in] _drop Dropped string.
